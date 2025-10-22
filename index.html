@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Carbon Footprint Tracker</h1>
+            <p class="subtitle">Track your daily CO₂ emissions</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Today</h3>
+                <p class="stat-value" id="todayTotal">0 kg</p>
+            </div>
+            <div class="stat-card">
+                <h3>This Week</h3>
+                <p class="stat-value" id="weekTotal">0 kg</p>
+            </div>
+            <div class="stat-card">
+                <h3>This Month</h3>
+                <p class="stat-value" id="monthTotal">0 kg</p>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <h2>Add Activity</h2>
+            
+            <div class="form-group">
+                <label>🚗 Transportation</label>
+                <select id="transport">
+                    <option value="0">Select mode</option>
+                    <option value="0.12">Car (per km)</option>
+                    <option value="0.05">Bus (per km)</option>
+                    <option value="0.04">Train (per km)</option>
+                    <option value="0">Walking/Cycling</option>
+                </select>
+                <input type="number" id="transportKm" placeholder="Distance (km)" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>💡 Energy Usage</label>
+                <select id="energy">
+                    <option value="0">Select type</option>
+                    <option value="0.5">Electricity (per kWh)</option>
+                    <option value="0.2">Natural Gas (per kWh)</option>
+                </select>
+                <input type="number" id="energyAmount" placeholder="Amount (kWh)" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>🍔 Food</label>
+                <select id="food">
+                    <option value="0">Select meal type</option>
+                    <option value="7">Beef meal</option>
+                    <option value="3">Chicken meal</option>
+                    <option value="2">Fish meal</option>
+                    <option value="0.5">Vegetarian meal</option>
+                    <option value="0.3">Vegan meal</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>🗑️ Waste</label>
+                <input type="number" id="waste" placeholder="Waste (kg)" min="0">
+            </div>
+
+            <button onclick="addActivity()" class="btn-primary">Add Activity</button>
+        </div>
+
+        <div class="history-section">
+            <h2>Recent Activities</h2>
+            <div id="activityList" class="activity-list"></div>
+            <button onclick="clearHistory()" class="btn-secondary">Clear History</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
